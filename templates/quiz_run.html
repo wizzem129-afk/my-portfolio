@@ -1,0 +1,75 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="card">
+    <h1 style="color: #ad1457;">{{ quiz.title }}</h1>
+    <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+
+    <form id="activeQuiz">
+        <!-- We use 'loop.index' for the question number -->
+        {% for item in quiz.questions %}
+        {% set question_num = loop.index %}
+        <div class="question-block" style="margin-bottom: 25px; padding: 15px; border-radius: 10px; background: rgba(255,255,255,0.5);">
+            <p style="font-size: 1.1rem;"><strong>{{ question_num }}. {{ item.q }}</strong></p>
+            
+            {% for opt in item.options %}
+            <label style="display: block; margin: 8px 0; padding: 12px; border: 1px solid #fce4ec; border-radius: 8px; cursor: pointer; transition: 0.3s;" class="opt-label">
+                <!-- Changed name to just use the question_num variable we set above -->
+                <input type="radio" name="q{{ question_num }}" value="{{ opt }}" data-correct="{{ item.a }}"> 
+                {{ opt }}
+            </label>
+            {% endfor %}
+        </div>
+        {% endfor %}
+
+        <button type="button" class="btn-pink" onclick="submitAndTrack()" style="width: 250px; height: 50px; font-size: 1.1rem;">Finish & Show Progress</button>
+    </form>
+
+    <div id="results" style="display: none; margin-top: 30px; text-align: center; animation: fadeIn 0.5s;">
+        <h3>Your Quiz Progress</h3>
+        <div class="progress-bg" style="height: 25px; background: #ddd; border-radius: 20px; overflow: hidden; margin: 15px 0;">
+            <div id="progressBar" style="height: 100%; width: 0%; background: linear-gradient(to right, #f06292, #ad1457); transition: width 1s ease-in-out;"></div>
+        </div>
+        <p id="statusLabel" style="font-size: 1.5rem; font-weight: bold;"></p>
+    </div>
+</div>
+
+<script>
+function submitAndTrack() {
+    let score = 0;
+    // Get all question blocks
+    const questionBlocks = document.querySelectorAll('.question-block');
+    let total = questionBlocks.length;
+
+    questionBlocks.forEach((block, index) => {
+        // Find the checked radio button for this question
+        const selected = block.querySelector(`input[name="q${index + 1}"]:checked`);
+        
+        if (selected) {
+            if (selected.value === selected.getAttribute('data-correct')) {
+                score++;
+            }
+        }
+    });
+
+    const percent = Math.round((score / total) * 100);
+    
+    document.getElementById('results').style.display = 'block';
+    
+    // Animate the progress bar
+    setTimeout(() => {
+        document.getElementById('progressBar').style.width = percent + '%';
+        document.getElementById('statusLabel').innerText = percent + '% Score';
+        document.getElementById('statusLabel').style.color = percent >= 70 ? '#2e7d32' : '#c62828';
+        
+        // Scroll to results
+        document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+    }, 100);
+}
+</script>
+
+<style>
+    .opt-label:hover { background-color: #fce4ec; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+</style>
+{% endblock %}

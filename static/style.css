@@ -1,0 +1,151 @@
+:root {
+    --main-pink: #ec407a;
+    --dark-pink: #ad1457;
+    --soft-pink: #fce4ec;
+    --glass: rgba(255, 255, 255, 0.9);
+}
+
+body {
+    margin: 0;
+    display: flex;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--soft-pink);
+}
+
+.sidebar {
+    width: 260px;
+    background: linear-gradient(180deg, var(--main-pink), var(--dark-pink));
+    height: 100vh;
+    position: fixed;
+    box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+    color: white;
+}
+
+.sidebar h2 { text-align: center; margin-top: 30px; }
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 15px 25px;
+    margin: 10px 15px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateX(10px);
+}
+
+.main-content {
+    margin-left: 260px;
+    padding: 50px;
+    width: 100%;
+}
+
+.card {
+    background: var(--glass);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.05);
+    margin-bottom: 25px;
+}
+
+/* Progress Bar */
+.progress-bg { background: #e0e0e0; border-radius: 20px; height: 15px; width: 100%; }
+.progress-fill { background: var(--main-pink); height: 100%; border-radius: 20px; width: 70%; }
+
+/* Input fields for Login */
+input {
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+}
+/* Responsive Grid for Courses */
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.course-card {
+    padding: 0; /* Remove padding for the card to let the video fill the top */
+    overflow: hidden;
+}
+
+.video-wrapper {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+}
+
+.course-details {
+    padding: 20px;
+}
+
+.course-details h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.1rem;
+}
+
+/* Page Header Animation */
+.header-section h1 {
+    color: #ad1457;
+    font-size: 2.2rem;
+    margin-bottom: 5px;
+}
+.btn-pink {
+    background: linear-gradient(135deg, #ec407a, #d81b60);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-align: center;
+    text-decoration: none;
+}
+
+.btn-pink:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(216, 27, 96, 0.3);
+}
+/* Sidebar and Layout Support */
+.wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    background: #333;
+    color: white;
+    padding: 20px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar ul li a {
+    color: white;
+    text-decoration: none;
+    display: block;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    transition: 0.3s;
+}
+
+.sidebar ul li a:hover {
+    background: var(--main-pink);
+}
+
+.main-content {
+    flex-grow: 1;
+    padding: 40px;
+}

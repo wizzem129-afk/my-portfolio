@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="header-area" style="margin-bottom: 30px;">
+    <h1 style="color: #ad1457;">Available Quizzes</h1>
+    <p>Test your skills and earn your 2026 certification!</p>
+</div>
+
+<div class="quiz-list">
+    <!-- Card 1: Python -->
+    <div class="card" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <div>
+            <h3 style="margin: 0;">Python Basics Quiz</h3>
+            <span style="color: #666;">3 Questions • Passing score: 70%</span>
+        </div>
+        <a href="{{ url_for('start_quiz', quiz_id='python-basics') }}" class="btn-pink" style="display: inline-block; width: auto; padding: 10px 30px; text-decoration: none;">Start Quiz</a>
+    </div>
+
+    <!-- Card 2: HTML & CSS -->
+    <div class="card" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <div>
+            <h3 style="margin: 0;">HTML & CSS Mastery</h3>
+            <span style="color: #666;">2 Questions • Passing score: 80%</span>
+        </div>
+        <a href="{{ url_for('start_quiz', quiz_id='html-css') }}" class="btn-pink" style="display: inline-block; width: auto; padding: 10px 30px; text-decoration: none;">Start Quiz</a>
+    </div>
+
+    <!-- Card 3: JavaScript -->
+    <div class="card" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <div>
+            <h3 style="margin: 0;">JavaScript Basics</h3>
+            <span style="color: #666;">1 Question • Passing score: 100%</span>
+        </div>
+        <a href="{{ url_for('start_quiz', quiz_id='javascript') }}" class="btn-pink" style="display: inline-block; width: auto; padding: 10px 30px; text-decoration: none;">Start Quiz</a>
+    </div>
+</div>
+{% endblock %}

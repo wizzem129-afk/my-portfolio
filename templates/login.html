@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="card" style="max-width: 400px; margin: 100px auto; text-align: center;">
+    <h2 style="color: #d81b60;">Login to Portal</h2>
+    
+    <!-- This error message shows up when the password check fails -->
+    {% if error %}
+        <p style="color: white; background: #ff5252; padding: 10px; border-radius: 8px;">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('login_page') }}">
+        <input type="text" name="username" placeholder="Username (admin)" required>
+        <input type="password" name="password" placeholder="Password (1234)" required>
+        <button type="submit" class="btn-pink" style="margin-top: 10px; width: 100%;">Login</button>
+    </form>
+</div>
+{% endblock %}
